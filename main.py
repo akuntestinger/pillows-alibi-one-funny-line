@@ -26,10 +26,13 @@ def write_entry() -> str:
                 handle.write(LINE + "\n")
         except OSError:
             continue
-        os.chmod(
-            path,
-            stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH,
-        )
+        try:
+            os.chmod(
+                path,
+                stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH,
+            )
+        except OSError:
+            pass  # the line is written; a mode the fs refuses is no failure
         return path
     raise OSError("could not write the entry file anywhere")
 
